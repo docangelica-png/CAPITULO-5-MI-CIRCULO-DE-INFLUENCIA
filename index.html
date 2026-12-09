@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller: Mi círculo de influencia</title>
+  <style>
+    :root {
+      --crema-base: #FBF8F3;
+      --vino-titulo: #4D1924;
+      --azul-profundo: #1B3B5A;
+      --azul-cielo: #4B8EC2;
+      --terracota: #C96A53;
+      --coral-brillo: #E58268;
+      --dorado-intenso: #C98E2B;
+      --amarillo-luz: #F7CA52;
+      --texto-oscuro: #2C2224;
+      --texto-suave: #5C4B4E;
+      --borde-dorado: #D69E3E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--texto-oscuro);
+      min-height: 100vh;
+      padding: 26px 16px 48px;
+      position: relative;
+      overflow-x: hidden;
+      /* Paleta vibrante y armoniosa inspirada en la portada: coral luminoso, dorado cálido y azul cielo sereno (sin morado ni verde) */
+      background: linear-gradient(135deg, #F7D4C2 0%, #F5C87A 35%, #A7D2F5 72%, #E8967B 100%);
+      background-size: 220% 220%;
+      animation: auroraGlow 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraGlow {
+      0% { background-position: 0% 40%; }
+      50% { background-position: 100% 60%; }
+      100% { background-position: 20% 80%; }
+    }
+
+    /* Ondas dinámicas de luz en el fondo */
+    .bg-waves {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-waves svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wave-flow-1 {
+      animation: floatWave1 11s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    .wave-flow-2 {
+      animation: floatWave2 14s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes floatWave1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-35px, 22px) scale(1.06); }
+    }
+
+    @keyframes floatWave2 {
+      0% { transform: translate(0, 0) scale(1.03); }
+      100% { transform: translate(35px, -20px) scale(0.97); }
+    }
+
+    /* Partículas brillantes flotantes */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      animation: twinkleFloat 4.2s infinite ease-in-out;
+    }
+
+    .sparkle.gold {
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, #FFFDF5 0%, #F7CA52 60%, transparent 100%);
+      box-shadow: 0 0 14px rgba(247, 202, 82, 0.9);
+    }
+
+    .sparkle.coral {
+      width: 9px;
+      height: 9px;
+      background: radial-gradient(circle, #FFFDF9 0%, #E58268 65%, transparent 100%);
+      box-shadow: 0 0 12px rgba(229, 130, 104, 0.85);
+    }
+
+    .sparkle.blue {
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, #FFFFFF 0%, #6EB3EB 65%, transparent 100%);
+      box-shadow: 0 0 12px rgba(110, 179, 235, 0.85);
+    }
+
+    @keyframes twinkleFloat {
+      0%, 100% { transform: translateY(0) scale(0.75); opacity: 0.4; }
+      50% { transform: translateY(-22px) scale(1.38); opacity: 1; }
+    }
+
+    /* Tarjeta principal continua en crema #FBF8F3 con brillo dorado */
+    .workshop-container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: var(--crema-base);
+      border-radius: 28px;
+      border: 2.5px solid var(--borde-dorado);
+      box-shadow:
+        0 24px 55px rgba(77, 25, 36, 0.18),
+        0 0 32px rgba(247, 202, 82, 0.28),
+        inset 0 0 0 5px var(--crema-base),
+        inset 0 0 0 7px #F0D28C;
+      padding: 28px 34px 36px;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid #EAD7B7;
+    }
+
+    .badge-taller {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #FFF3D6 0%, #EBF5FF 50%, #FDEAE2 100%);
+      border: 1.5px solid var(--borde-dorado);
+      color: var(--vino-titulo);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 8px 18px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      box-shadow: 0 3px 12px rgba(201, 142, 43, 0.18);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 17px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn:active,
+    .btn.lit-btn {
+      box-shadow:
+        0 0 0 5px rgba(247, 202, 82, 0.55),
+        0 8px 22px rgba(201, 106, 83, 0.35);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .btn-voice {
+      background: linear-gradient(135deg, var(--vino-titulo), #7A2436);
+      color: #FFFDF9;
+      box-shadow: 0 4px 14px rgba(77, 25, 36, 0.24);
+    }
+
+    .btn-voice:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 4px rgba(229, 130, 104, 0.35), 0 6px 18px rgba(77, 25, 36, 0.32);
+    }
+
+    .btn-voice.speaking {
+      background: linear-gradient(135deg, #E58268, #F7CA52);
+      color: var(--vino-titulo);
+      animation: pulseBright 1.3s infinite;
+    }
+
+    @keyframes pulseBright {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(247, 202, 82, 0.7), 0 4px 16px rgba(229, 130, 104, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(247, 202, 82, 0), 0 8px 24px rgba(229, 130, 104, 0.5);
+      }
+    }
+
+    .btn-pdf {
+      background: linear-gradient(135deg, #F5BE41, #D4942A);
+      color: var(--vino-titulo);
+      box-shadow: 0 4px 14px rgba(212, 148, 42, 0.28);
+    }
+
+    .btn-pdf:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 4px rgba(247, 202, 82, 0.42), 0 6px 18px rgba(212, 148, 42, 0.38);
+    }
+
+    .btn-reset {
+      background: #FFFFFF;
+      color: var(--azul-profundo);
+      border: 1.5px solid #C8DFF4;
+    }
+
+    .btn-reset:hover {
+      background: #EDF6FF;
+      border-color: var(--azul-cielo);
+      box-shadow: 0 0 0 3px rgba(75, 142, 194, 0.25);
+    }
+
+    /* Encabezado con ilustración animada del círculo de influencia */
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 26px 0 20px;
+    }
+
+    .emblem-wrapper {
+      flex-shrink: 0;
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFDF8 32%, #FFF1C7 68%, #E1F0FF 100%);
+      border: 2.5px solid var(--borde-dorado);
+      box-shadow:
+        0 10px 28px rgba(201, 106, 83, 0.2),
+        0 0 26px rgba(247, 202, 82, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: emblemFloat 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes emblemFloat {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-5px); }
+    }
+
+    .emblem-svg {
+      width: 132px;
+      height: 132px;
+      overflow: visible;
+    }
+
+    /* Animaciones internas del círculo de influencia: ondas, órbitas de personas cercanas y luz central */
+    .ring-outer-spin {
+      transform-origin: 50px 50px;
+      animation: spinClockwise 22s linear infinite;
+    }
+
+    .ring-inner-spin {
+      transform-origin: 50px 50px;
+      animation: spinCounter 16s linear infinite;
+    }
+
+    .ripple-influence {
+      transform-origin: 50px 50px;
+      animation: influencePulse 3.4s ease-out infinite;
+    }
+
+    .center-heart-beat {
+      transform-origin: 50px 50px;
+      animation: heartGlow 2.4s ease-in-out infinite;
+    }
+
+    .node-glow-1 { animation: nodeTwinkle 2.6s ease-in-out infinite; }
+    .node-glow-2 { animation: nodeTwinkle 2.6s ease-in-out 0.85s infinite; }
+    .node-glow-3 { animation: nodeTwinkle 2.6s ease-in-out 1.7s infinite; }
+
+    @keyframes spinClockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCounter {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes influencePulse {
+      0% { transform: scale(0.75); opacity: 0.85; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+
+    @keyframes heartGlow {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      75% { transform: scale(0.98); }
+    }
+
+    @keyframes nodeTwinkle {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.28); opacity: 1; }
+    }
+
+    .title-area {
+      flex: 1;
+    }
+
+    .main-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.95rem, 4.2vw, 2.65rem);
+      font-weight: 700;
+      color: var(--vino-titulo);
+      line-height: 1.15;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(247, 202, 82, 0.25);
+    }
+
+    .objective-box {
+      background: linear-gradient(135deg, #FFF7E2 0%, #F1F8FF 100%);
+      border-left: 4px solid var(--dorado-intenso);
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-size: 0.98rem;
+      color: var(--texto-oscuro);
+      line-height: 1.48;
+      box-shadow: 0 3px 10px rgba(201, 142, 43, 0.08);
+    }
+
+    .objective-box strong {
+      color: var(--vino-titulo);
+    }
+
+    /* Barra de progreso luminosa */
+    .progress-bar-box {
+      background: linear-gradient(90deg, #FDECE4 0%, #FFF6DA 50%, #EBF5FF 100%);
+      border: 1.5px solid #E5C885;
+      border-radius: 16px;
+      padding: 13px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 14px rgba(201, 106, 83, 0.08);
+    }
+
+    .progress-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--vino-titulo);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #EADBC4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--coral-brillo), var(--amarillo-sol), var(--azul-cielo));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Tarjetas interactivas que se encienden con brillo al escribir */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .question-card {
+      background: #FFFFFF;
+      border: 1.5px solid #EAD9C3;
+      border-radius: 20px;
+      padding: 20px 22px;
+      transition: all 0.35s ease;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(77, 25, 36, 0.04);
+    }
+
+    .question-card:hover {
+      border-color: #E2B86B;
+      transform: translateY(-2px);
+    }
+
+    .question-card.lit,
+    .question-card:focus-within {
+      background: linear-gradient(135deg, #FFFDF7 0%, #FFF5DC 55%, #F2F8FF 100%);
+      border-color: var(--borde-dorado);
+      box-shadow:
+        0 0 0 4px rgba(247, 202, 82, 0.35),
+        0 12px 28px rgba(229, 130, 104, 0.18);
+      transform: translateY(-3px);
+    }
+
+    .question-card.typing-glow {
+      border-color: var(--coral-brillo);
+      box-shadow:
+        0 0 0 6px rgba(229, 130, 104, 0.35),
+        0 0 26px rgba(247, 202, 82, 0.6);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--vino-titulo), var(--terracota));
+      color: #FFF4C8;
+      border: 1.5px solid var(--amarillo-luz);
+      font-weight: 800;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(201, 106, 83, 0.25);
+      margin-top: 1px;
+      transition: transform 0.3s ease;
+    }
+
+    .question-card.lit .step-number,
+    .question-card:focus-within .step-number {
+      background: linear-gradient(135deg, #F7CA52, #D4942A);
+      color: var(--vino-titulo);
+      transform: scale(1.12) rotate(10deg);
+    }
+
+    .card-question {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--vino-titulo);
+      line-height: 1.38;
+    }
+
+    .btn-card-audio {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid #EAD7B7;
+      background: linear-gradient(135deg, #FFF9E6, #F0F7FF);
+      color: var(--vino-titulo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-card-audio:hover,
+    .btn-card-audio.lit-btn {
+      background: linear-gradient(135deg, #F7CA52, #F0B429);
+      border-color: var(--dorado-intenso);
+      box-shadow: 0 0 0 4px rgba(247, 202, 82, 0.42);
+      transform: scale(1.1);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      border: 1.5px solid #E6D7C3;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--texto-oscuro);
+      background: #FDFBF8;
+      resize: vertical;
+      transition: all 0.3s ease;
+    }
+
+    textarea::placeholder {
+      color: #9A8588;
+    }
+
+    textarea:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--borde-dorado);
+      box-shadow: 0 0 18px rgba(247, 202, 82, 0.35);
+    }
+
+    /* Cierre luminoso con las dos frases exactas */
+    .workshop-footer {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1.5px solid #EAD7B7;
+      text-align: center;
+    }
+
+    .reflection-paragraph {
+      font-size: 0.96rem;
+      color: var(--texto-suave);
+      line-height: 1.55;
+      max-width: 700px;
+      margin: 0 auto 14px;
+    }
+
+    .hope-banner {
+      display: inline-block;
+      background: linear-gradient(135deg, #FFF4D4 0%, #FDEAE2 50%, #EBF5FF 100%);
+      border: 1.5px solid var(--borde-dorado);
+      border-radius: 16px;
+      padding: 12px 24px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 20px rgba(247, 202, 82, 0.25);
+    }
+
+    .closing-quote {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.18rem;
+      color: var(--vino-titulo);
+    }
+
+    .autosave-note {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+    }
+
+    @media (max-width: 640px) {
+      .workshop-container {
+        padding: 20px 18px 28px;
+      }
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .top-bar {
+        justify-content: center;
+      }
+      .objective-box {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FBF8F3 !important;
+        padding: 0;
+      }
+      .bg-waves, .sparkles, .actions, .btn-card-audio, .autosave-note {
+        display: none !important;
+      }
+      .workshop-container {
+        box-shadow: none;
+        border: 1.5px solid var(--borde-dorado);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ondas de luz dinámicas en coral, dorado y azul cielo -->
+  <div class="bg-waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ondaCoralDorada" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E58268" stop-opacity="0.38"/>
+          <stop offset="50%" stop-color="#F7CA52" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#FFF4D4" stop-opacity="0.15"/>
+        </linearGradient>
+        <linearGradient id="ondaAzulDorada" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#4B8EC2" stop-opacity="0.35"/>
+          <stop offset="50%" stop-color="#F5BE41" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#F7D4C2" stop-opacity="0.15"/>
+        </linearGradient>
+      </defs>
+      <path class="wave-flow-1" fill="url(#ondaCoralDorada)" d="M-100,180 C280,340 540,10 940,170 C1240,280 1390,100 1560,190 L1560,-50 L-100,-50 Z"/>
+      <path class="wave-flow-2" fill="url(#ondaAzulDorada)" d="M-100,710 C320,540 660,860 1080,680 C1300,590 1440,680 1560,620 L1560,960 L-100,960 Z"/>
+    </svg>
+  </div>
+
+  <!-- Partículas brillantes -->
+  <div class="sparkles" aria-hidden="true">
+    <span class="sparkle gold" style="top: 10%; left: 9%; animation-delay: 0s;"></span>
+    <span class="sparkle coral" style="top: 22%; right: 11%; animation-delay: 1.1s;"></span>
+    <span class="sparkle blue" style="top: 48%; left: 4%; animation-delay: 2.2s;"></span>
+    <span class="sparkle gold" style="top: 68%; left: 10%; animation-delay: 0.7s;"></span>
+    <span class="sparkle coral" style="top: 78%; right: 9%; animation-delay: 1.8s;"></span>
+    <span class="sparkle blue" style="top: 35%; right: 5%; animation-delay: 2.9s;"></span>
+  </div>
+
+  <main class="workshop-container">
+    <div class="top-bar">
+      <div class="badge-taller">✦ Capítulo 5 · Taller interactivo</div>
+      <div class="actions">
+        <button type="button" class="btn btn-voice" id="btnGuideVoice" onclick="toggleFullGuide(this)">
+          🔊 Escuchar guía
+        </button>
+        <button type="button" class="btn btn-pdf" onclick="flashBtn(this); window.print()">
+          📄 Guardar PDF
+        </button>
+        <button type="button" class="btn btn-reset" onclick="flashBtn(this); resetWorkshop()">
+          ↺ Reiniciar
+        </button>
+      </div>
+    </div>
+
+    <header class="header-content">
+      <!-- Ilustración animada y radiante: corazón central irradiando luz y personas/vínculos orbitando en armonía -->
+      <div class="emblem-wrapper" title="Mi círculo de influencia: vínculos conscientes y luz compartida">
+        <svg class="emblem-svg" viewBox="0 0 100 100">
+          <defs>
+            <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFDF5"/>
+              <stop offset="55%" stop-color="#F7CA52"/>
+              <stop offset="100%" stop-color="#E58268" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="goldCircle" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE082"/>
+              <stop offset="50%" stop-color="#D4942A"/>
+              <stop offset="100%" stop-color="#B07419"/>
+            </linearGradient>
+            <linearGradient id="coralHeart" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F0937B"/>
+              <stop offset="55%" stop-color="#C96A53"/>
+              <stop offset="100%" stop-color="#7A2436"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Halo luminoso central -->
+          <circle cx="50" cy="50" r="32" fill="url(#centerGlow)"/>
+
+          <!-- Onda expansiva de influencia positiva -->
+          <circle class="ripple-influence" cx="50" cy="50" r="24" fill="none" stroke="#F7CA52" stroke-width="1.8"/>
+
+          <!-- Círculo exterior con rayos y destellos -->
+          <g class="ring-outer-spin">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="url(#goldCircle)" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <!-- 3 vínculos luminosos orbitando alrededor (personas cercanas) -->
+            <g class="node-glow-1">
+              <circle cx="50" cy="8" r="5.2" fill="#E58268" stroke="#FFFDF9" stroke-width="1.4"/>
+              <circle cx="50" cy="6.6" r="1.6" fill="#FFFDF9"/>
+            </g>
+            <g class="node-glow-2">
+              <circle cx="86.4" cy="71" r="5.2" fill="#4B8EC2" stroke="#FFFDF9" stroke-width="1.4"/>
+              <circle cx="86.4" cy="69.6" r="1.6" fill="#FFFDF9"/>
+            </g>
+            <g class="node-glow-3">
+              <circle cx="13.6" cy="71" r="5.2" fill="#F5BE41" stroke="#4D1924" stroke-width="1.1"/>
+              <circle cx="13.6" cy="69.6" r="1.6" fill="#4D1924"/>
+            </g>
+          </g>
+
+          <!-- Círculo interior de cercanía -->
+          <g class="ring-inner-spin">
+            <circle cx="50" cy="50" r="27" fill="none" stroke="#4B8EC2" stroke-width="1.4" stroke-opacity="0.75"/>
+            <circle cx="50" cy="23" r="2.8" fill="#F7CA52" stroke="#4D1924" stroke-width="0.8"/>
+            <circle cx="77" cy="50" r="2.8" fill="#E58268"/>
+            <circle cx="50" cy="77" r="2.8" fill="#4B8EC2"/>
+            <circle cx="23" cy="50" r="2.8" fill="#F7CA52" stroke="#4D1924" stroke-width="0.8"/>
+          </g>
+
+          <!-- Líneas sutiles de conexión desde el centro -->
+          <g stroke="#D4942A" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="2 2">
+            <line x1="50" y1="50" x2="50" y2="14"/>
+            <line x1="50" y1="50" x2="81" y2="68"/>
+            <line x1="50" y1="50" x2="19" y2="68"/>
+          </g>
+
+          <!-- Escudo circular dorado central -->
+          <circle cx="50" cy="50" r="15" fill="#FFFDF9" stroke="url(#goldCircle)" stroke-width="1.8"/>
+
+          <!-- Corazón central latiendo con luz -->
+          <path class="center-heart-beat" fill="url(#coralHeart)"
+                d="M50 57.5 C50 57.5 41.5 51.8 41.5 46 C41.5 43.2 43.7 41.2 46.3 41.2 C47.9 41.2 49.3 42.1 50 43.4 C50.7 42.1 52.1 41.2 53.7 41.2 C56.3 41.2 58.5 43.2 58.5 46 C58.5 51.8 50 57.5 50 57.5 Z"/>
+        </svg>
+      </div>
+
+      <div class="title-area">
+        <h1 class="main-title">TALLER: MI CÍRCULO DE INFLUENCIA</h1>
+        <div class="objective-box">
+          <strong>• Objetivo:</strong> reconocer cómo las personas cercanas influyen en nuestra manera de pensar, sentir y actuar.
+        </div>
+      </div>
+    </header>
+
+    <div class="progress-bar-box">
+      <span class="progress-label" id="progressText">Vínculos explorados: 0 de 5</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <section class="questions-list">
+      <!-- Pregunta 1 -->
+      <article class="question-card" id="card-1">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-number">1</span>
+            <h2 class="card-question">¿Qué cualidades valoro más en las personas que forman parte de mi círculo cercano?</h2>
+          </div>
+          <button type="button" class="btn-card-audio" title="Escuchar pregunta 1"
+            onclick="flashBtn(this); speakText('Uno. ¿Qué cualidades valoro más en las personas que forman parte de mi círculo cercano?')">
+            🔊
+          </button>
+        </div>
+        <textarea id="input-1" rows="2" placeholder="Escribe las virtudes, valores o actitudes que más agradeces en quienes te rodean..."></textarea>
+      </article>
+
+      <!-- Pregunta 2 -->
+      <article class="question-card" id="card-2">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-number">2</span>
+            <h2 class="card-question">¿Qué he aprendido de ellas?</h2>
+          </div>
+          <button type="button" class="btn-card-audio" title="Escuchar pregunta 2"
+            onclick="flashBtn(this); speakText('Dos. ¿Qué he aprendido de ellas?')">
+            🔊
+          </button>
+        </div>
+        <textarea id="input-2" rows="2" placeholder="Reconoce las enseñanzas, ejemplos o consejos que han dejado huella en ti..."></textarea>
+      </article>
+
+      <!-- Pregunta 3 -->
+      <article class="question-card" id="card-3">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-number">3</span>
+            <h2 class="card-question">¿Qué aspectos positivos de esas relaciones han contribuido a mi crecimiento?</h2>
+          </div>
+          <button type="button" class="btn-card-audio" title="Escuchar pregunta 3"
+            onclick="flashBtn(this); speakText('Tres. ¿Qué aspectos positivos de esas relaciones han contribuido a mi crecimiento?')">
+            🔊
+          </button>
+        </div>
+        <textarea id="input-3" rows="2" placeholder="Anota cómo el apoyo, la escucha o el afecto de tu círculo te han ayudado a avanzar..."></textarea>
+      </article>
+
+      <!-- Pregunta 4 -->
+      <article class="question-card" id="card-4">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-number">4</span>
+            <h2 class="card-question">¿Hay alguna influencia que quisiera cambiar o fortalecer?</h2>
+          </div>
+          <button type="button" class="btn-card-audio" title="Escuchar pregunta 4"
+            onclick="flashBtn(this); speakText('Cuatro. ¿Hay alguna influencia que quisiera cambiar o fortalecer?')">
+            🔊
+          </button>
+        </div>
+        <textarea id="input-4" rows="2" placeholder="Identifica con serenidad qué límites necesitas poner o qué vínculos deseas nutrir más..."></textarea>
+      </article>
+
+      <!-- Pregunta 5 -->
+      <article class="question-card" id="card-5">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-number">5</span>
+            <h2 class="card-question">¿Qué tipo de persona quiero ser dentro de mi propio círculo?</h2>
+          </div>
+          <button type="button" class="btn-card-audio" title="Escuchar pregunta 5"
+            onclick="flashBtn(this); speakText('Cinco. ¿Qué tipo de persona quiero ser dentro de mi propio círculo?')">
+            🔊
+          </button>
+        </div>
+        <textarea id="input-5" rows="2" placeholder="Describe la luz, presencia y coherencia que deseas aportar a quienes te rodean..."></textarea>
+      </article>
+    </section>
+
+    <footer class="workshop-footer">
+      <p class="reflection-paragraph">
+        Las relaciones que cultivamos también forman parte de nuestra historia. Reconocer su influencia nos ayuda a construir vínculos más conscientes y coherentes con la persona que queremos ser.
+      </p>
+      <div class="hope-banner">
+        <p class="closing-quote">
+          ✦ Y nada es tan terrible que no pueda resolverse y superarse ✦
+        </p>
+      </div>
+      <p class="autosave-note">Tus respuestas se guardan automáticamente en este navegador.</p>
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'taller_mi_circulo_de_influencia_v1';
+    const inputs = [
+      document.getElementById('input-1'),
+      document.getElementById('input-2'),
+      document.getElementById('input-3'),
+      document.getElementById('input-4'),
+      document.getElementById('input-5')
+    ];
+
+    function flashBtn(btn) {
+      btn.classList.add('lit-btn');
+      setTimeout(() => btn.classList.remove('lit-btn'), 650);
+    }
+
+    function loadSavedData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        inputs.forEach((input, idx) => {
+          const val = saved['q' + (idx + 1)] || '';
+          input.value = val;
+          updateCardState(idx + 1, val);
+        });
+        updateProgress();
+      } catch (e) {
+        console.warn('No se pudo leer el almacenamiento local', e);
+      }
+    }
+
+    function updateCardState(num, value) {
+      const card = document.getElementById('card-' + num);
+      if (value.trim().length > 0) {
+        card.classList.add('lit');
+      } else {
+        card.classList.remove('lit');
+      }
+    }
+
+    function updateProgress() {
+      const completed = inputs.filter(inp => inp.value.trim().length > 0).length;
+      document.getElementById('progressText').textContent = 'Vínculos explorados: ' + completed + ' de 5';
+      document.getElementById('progressFill').style.width = ((completed / 5) * 100) + '%';
+    }
+
+    function saveAll() {
+      const data = {
+        q1: inputs[0].value,
+        q2: inputs[1].value,
+        q3: inputs[2].value,
+        q4: inputs[3].value,
+        q5: inputs[4].value
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    inputs.forEach((input, idx) => {
+      const num = idx + 1;
+      let glowTimer;
+
+      input.addEventListener('input', () => {
+        const card = document.getElementById('card-' + num);
+        card.classList.add('typing-glow');
+        clearTimeout(glowTimer);
+        glowTimer = setTimeout(() => card.classList.remove('typing-glow'), 650);
+
+        updateCardState(num, input.value);
+        updateProgress();
+        saveAll();
+      });
+    });
+
+    function resetWorkshop() {
+      if (confirm('¿Deseas borrar tus respuestas y reiniciar el Taller: Mi círculo de influencia?')) {
+        inputs.forEach((inp, idx) => {
+          inp.value = '';
+          updateCardState(idx + 1, '');
+        });
+        localStorage.removeItem(STORAGE_KEY);
+        updateProgress();
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+    }
+
+    // Selección de voz femenina cálida y dulce de Colombia / Latinoamérica
+    let preferredVoice = null;
+
+    function selectColombianVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      const priorities = [
+        v => /es-CO/i.test(v.lang) && /salome|female|mujer|natural|google|microsoft/i.test(v.name),
+        v => /es-CO/i.test(v.lang),
+        v => /es-(MX|AR|CL|PE|VE|419|US)/i.test(v.lang) && /paulina|dalia|sabina|elena|camila|valeria|female|mujer|natural|google/i.test(v.name),
+        v => /es-(MX|AR|CL|PE|VE|419|US)/i.test(v.lang),
+        v => /^es/i.test(v.lang) && !/male|hombre|jorge|pablo|diego|raul/i.test(v.name),
+        v => /^es/i.test(v.lang)
+      ];
+
+      for (const rule of priorities) {
+        const match = voices.find(rule);
+        if (match) {
+          preferredVoice = match;
+          break;
+        }
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      selectColombianVoice();
+      window.speechSynthesis.onvoiceschanged = selectColombianVoice;
+    }
+
+    function speakText(text, onEndCallback) {
+      if (!('speechSynthesis' in window)) {
+        alert('Tu navegador no admite lectura en voz alta.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      selectColombianVoice();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+        utterance.lang = preferredVoice.lang;
+      } else {
+        utterance.lang = 'es-CO';
+      }
+      utterance.rate = 0.92;
+      utterance.pitch = 1.06;
+
+      if (onEndCallback) {
+        utterance.onend = onEndCallback;
+        utterance.onerror = onEndCallback;
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleFullGuide(btn) {
+      flashBtn(btn);
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        btn.classList.remove('speaking');
+        btn.innerHTML = '🔊 Escuchar guía';
+        return;
+      }
+
+      const fullText = [
+        'Taller: Mi círculo de influencia.',
+        'Objetivo: reconocer cómo las personas cercanas influyen en nuestra manera de pensar, sentir y actuar.',
+        'Primera pregunta: ¿Qué cualidades valoro más en las personas que forman parte de mi círculo cercano?',
+        'Segunda pregunta: ¿Qué he aprendido de ellas?',
+        'Tercera pregunta: ¿Qué aspectos positivos de esas relaciones han contribuido a mi crecimiento?',
+        'Cuarta pregunta: ¿Hay alguna influencia que quisiera cambiar o fortalecer?',
+        'Quinta pregunta: ¿Qué tipo de persona quiero ser dentro de mi propio círculo?',
+        'Las relaciones que cultivamos también forman parte de nuestra historia. Reconocer su influencia nos ayuda a construir vínculos más conscientes y coherentes con la persona que queremos ser.',
+        'Y nada es tan terrible que no pueda resolverse y superarse.'
+      ].join(' ');
+
+      btn.classList.add('speaking');
+      btn.innerHTML = '⏹ Detener guía';
+
+      speakText(fullText, () => {
+        btn.classList.remove('speaking');
+        btn.innerHTML = '🔊 Escuchar guía';
+      });
+    }
+
+    loadSavedData();
+  </script>
+</body>
+</html>
